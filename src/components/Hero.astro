@@ -1,0 +1,78 @@
+---
+import {  ArrowRight } from '@lucide/astro';
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import DashboardMockup from './DashboardMockup.astro';
+---
+
+<section
+  id="inicio"
+  class="relative min-h-screen flex items-center overflow-hidden"
+>
+  <!-- Background glows -->
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(37,99,235,0.18),transparent)] pointer-events-none" />
+  <div class="absolute top-[20%] right-[-10%] w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(16,185,129,0.06),transparent_70%)] pointer-events-none" />
+
+  <div class="max-w-7xl mx-auto px-6 pt-[120px] pb-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center w-full">
+    <!-- Left -->
+    <div>
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 bg-emerald/10 border border-emerald/25 rounded-full px-3.5 py-1.5 mb-8">
+        <span class="w-2 h-2 rounded-full bg-emerald animate-pulse-dot" />
+        <span class="text-xs text-emerald font-semibold font-mono">
+          Disponível para novos clientes
+        </span>
+      </div>
+
+      <h1 class="text-[clamp(36px,5vw,58px)] font-black leading-[1.08] tracking-[-0.03em] mb-6">
+        Transforme a gestão
+        <span class="gradient-text"> financeira </span>
+        da sua empresa com contabilidade estratégica
+      </h1>
+
+      <p class="text-lg text-zinc-400 leading-relaxed mb-10 max-w-[520px]">
+        Mais do que apenas declarar impostos. Oferecemos consultoria contábil completa para sua empresa crescer com segurança fiscal e financeira.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex gap-4 flex-wrap mb-12">
+        <a
+          href="https://wa.me/5568999423231?text=Olá! Eu vi seu site de exemplo contábil e gostaria de solicitar um orçamento."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 bg-whatsapp text-white rounded-xl px-6 py-3.5 text-[15px] font-bold hover:scale-105 hover:shadow-[0_6px_24px_rgba(37,211,102,0.35)] transition-all"
+        >
+          <WhatsAppIcon class="w-5 h-5" />
+          Falar com Contador no WhatsApp
+        </a>
+        <a
+          href="#servicos"
+          class="inline-flex items-center gap-2 text-zinc-100 border border-zinc-800 rounded-xl px-6 py-3.5 text-[15px] font-semibold hover:border-zinc-600 hover:bg-white/5 transition-all"
+        >
+          Ver Serviços
+          <ArrowRight class="w-4 h-4" />
+        </a>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="flex gap-6 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <span class="text-base">⚡</span>
+          <span class="text-[13px] text-zinc-400 font-medium">Atendimento em 24h</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-base">🏢</span>
+          <span class="text-[13px] text-zinc-400 font-medium">+500 empresas atendidas</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-base">📜</span>
+          <span class="text-[13px] text-zinc-400 font-medium">Certificação CRC</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="flex justify-center">
+      <DashboardMockup />
+    </div>
+  </div>
+</section>

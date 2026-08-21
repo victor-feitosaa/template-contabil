@@ -1,0 +1,92 @@
+---
+import FadeIn from './FadeIn.astro';
+import { MessageCircle } from '@lucide/astro';
+
+const cases = [
+  {
+    img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=340&fit=crop&auto=format',
+    tags: ['Consultoria Tributária', 'Tecnologia'],
+    metric: '−30% em impostos',
+    title: 'Redução de impostos para empresa de TI',
+    desc: 'Planejamento tributário estratégico resultou em economia de R$ 120.000 anuais para startup de tecnologia com 50 colaboradores.',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=600&h=340&fit=crop&auto=format',
+    tags: ['Abertura de Empresa', 'E-commerce'],
+    metric: '48h para abertura',
+    title: 'Abertura express para e-commerce',
+    desc: 'CNPJ, alvará municipal e inscrição estadual em tempo recorde para loja online de moda com crescimento de 200% em 6 meses.',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=340&fit=crop&auto=format',
+    tags: ['Contabilidade Mensal', 'Saúde'],
+    metric: '+45% de rentabilidade',
+    title: 'Reorganização financeira de clínica',
+    desc: 'Reestruturação contábil completa de clínica odontológica com 3 unidades, otimizando regime tributário e fluxo de caixa.',
+  },
+];
+---
+
+<section id="portfolio" class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <FadeIn>
+      <div class="text-center mb-16">
+        <span class="text-xs font-mono text-emerald font-semibold tracking-widest uppercase">
+          Cases
+        </span>
+        <h2 class="text-[clamp(28px,4vw,42px)] font-extrabold tracking-tight mt-3">
+          Cases de <span class="gradient-text">sucesso</span>
+        </h2>
+      </div>
+    </FadeIn>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {cases.map((c, i) => (
+        <FadeIn delay={i * 100}>
+          <div class="card-hover bg-zinc-950/40 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col h-full">
+            <div class="relative h-[200px] bg-navy-light overflow-hidden">
+              <img
+                src={c.img}
+                alt={c.title}
+                class="w-full h-full object-cover opacity-70"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/90 to-transparent" />
+              <div class="absolute bottom-3 left-4">
+                <span class="bg-emerald/90 text-white text-xs font-bold px-2.5 py-1 rounded-full font-mono">
+                  {c.metric}
+                </span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex gap-2 flex-wrap mb-3.5">
+                {c.tags.map((tag) => (
+                  <span class="text-[11px] bg-blue/12 border border-blue/25 rounded-full px-2.5 py-0.5 text-blue-light">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <h3 class="text-[17px] font-bold mb-2.5">{c.title}</h3>
+              <p class="text-[13px] text-zinc-400 leading-relaxed flex-1">
+                {c.desc}
+              </p>
+              <div class="flex gap-2.5 mt-5">
+                <button class="flex-1 bg-blue/12 border border-blue/25 rounded-lg py-2 text-[13px] text-blue-light font-semibold hover:bg-blue/20 transition-colors">
+                  Ver Case
+                </button>
+                <a
+                  href="https://wa.me/5568999423231?text=Olá! Eu vi seu site de exemplo contábil e gostaria de solicitar uma proposta."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 bg-blue text-white rounded-lg py-2 text-[13px] font-semibold hover:bg-blue-700 transition-colors text-center"
+                >
+                  Solicitar Proposta
+                </a>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+      ))}
+    </div>
+  </div>
+</section>

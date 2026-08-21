@@ -1,0 +1,113 @@
+---
+import { BarChart3, Menu, X } from '@lucide/astro';
+
+const navLinks = [
+  { label: 'Início', href: '#inicio' },
+  { label: 'Serviços', href: '#servicos' },
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Portfólio', href: '#portfolio' },
+  { label: 'Contato', href: '#contato' },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent"
+>
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-[68px]">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5">
+      <div class="bg-gradient-to-br from-blue to-emerald rounded-[10px] p-1.5 flex">
+        <BarChart3 class="w-7 h-7 text-white" />
+      </div>
+      <span class="text-lg font-extrabold tracking-tight">
+        Contábil<span class="text-emerald">Pro</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex gap-8 items-center">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex gap-3 items-center">
+      <a
+        href="https://wa.me/5568999423231?text=Olá! Eu vi seu site de exemplo contábil e gostaria de solicitar um orçamento."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden md:inline-flex bg-gradient-to-br from-blue to-blue-700 text-white rounded-[10px] px-5 py-2.5 text-[13px] font-semibold hover:scale-105 hover:shadow-[0_4px_20px_rgba(37,99,235,0.4)] transition-all"
+      >
+        Solicitar Orçamento Grátis
+      </a>
+
+      <button
+        id="menu-toggle"
+        class="md:hidden text-zinc-100 p-1"
+        aria-label="Abrir menu"
+      >
+        <Menu class="w-6 h-6 menu-open" />
+        <X class="w-6 h-6 menu-close hidden" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden bg-navy/98 border-t border-zinc-800 px-6 pb-6"
+  >
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class="block text-zinc-400 py-3 text-[15px] border-b border-zinc-800/50 mobile-link"
+      >
+        {link.label}
+      </a>
+    ))}
+    <a
+      href="https://wa.me/5568999423231?text=Olá! Eu vi seu site de exemplo contábil e gostaria de solicitar um orçamento."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-4 w-full block text-center bg-gradient-to-br from-blue to-blue-700 text-white rounded-[10px] py-3.5 text-sm font-semibold"
+    >
+      Solicitar Orçamento Grátis
+    </a>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const openIcon = toggle?.querySelector('.menu-open');
+  const closeIcon = toggle?.querySelector('.menu-close');
+
+  window.addEventListener('scroll', () => {
+    if (!header) return;
+    const scrolled = window.scrollY > 20;
+    header.classList.toggle('bg-navy/92', scrolled);
+    header.classList.toggle('backdrop-blur-2xl', scrolled);
+    header.classList.toggle('border-zinc-800', scrolled);
+  });
+
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+    openIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
+  });
+
+  document.querySelectorAll('.mobile-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('hidden');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+    });
+  });
+</script>

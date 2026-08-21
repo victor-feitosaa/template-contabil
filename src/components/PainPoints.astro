@@ -1,0 +1,60 @@
+---
+import FadeIn from './FadeIn.astro';
+import {
+  BarChart3,
+  Banknote,
+  Clock,
+  HelpCircle,
+} from '@lucide/astro';
+
+const pains = [
+  {
+    Icon: BarChart3,
+    title: 'Contabilidade desorganizada',
+    desc: 'Perde tempo com planilhas manuais e corre risco de multas fiscais por erros de controle.',
+  },
+  {
+    Icon: Banknote,
+    title: 'Impostos altos demais',
+    desc: 'Paga mais impostos do que deveria por falta de planejamento tributário estratégico.',
+  },
+  {
+    Icon: Clock,
+    title: 'Falta de tempo',
+    desc: 'Perde horas com burocracia contábil em vez de focar no crescimento do negócio.',
+  },
+  {
+    Icon: HelpCircle,
+    title: 'Dúvidas constantes',
+    desc: 'Não sabe se está cumprindo todas as obrigações fiscais corretamente.',
+  },
+];
+---
+
+<section class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <FadeIn>
+      <div class="text-center mb-16">
+        <span class="text-xs font-mono text-blue font-semibold tracking-widest uppercase">
+          Identificação
+        </span>
+        <h2 class="text-[clamp(28px,4vw,42px)] font-extrabold tracking-tight mt-3">
+          Sua empresa enfrenta algum desses
+          <span class="gradient-text"> desafios ?</span>
+        </h2>
+      </div>
+    </FadeIn>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {pains.map(({ Icon, title, desc }, i) => (
+        <FadeIn delay={i * 80}>
+          <div class="card-hover bg-zinc-950/40 border border-zinc-800 rounded-2xl p-7 h-full flex flex-col">
+            <Icon class="w-9 h-9 text-blue mb-4" />
+            <h3 class="text-[17px] font-bold mb-2.5">{title}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">{desc}</p>
+          </div>
+        </FadeIn>
+      ))}
+    </div>
+  </div>
+</section>

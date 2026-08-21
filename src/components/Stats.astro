@@ -1,0 +1,30 @@
+---
+import FadeIn from './FadeIn.astro';
+
+const stats = [
+  { value: '500+', label: 'Empresas atendidas', color: '#10b981' },
+  { value: 'R$ 2.4M', label: 'Economizados em impostos', color: '#2563eb' },
+  { value: '48h', label: 'Para abrir sua empresa', color: '#fbbf24' },
+  { value: '98%', label: 'Clientes satisfeitos', color: '#10b981' },
+];
+---
+
+<section class="py-16 px-6 bg-navy-light/40">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+    {stats.map((s) => (
+      <FadeIn>
+        <div>
+          <div
+            class="text-4xl font-black font-mono tracking-tight"
+            style={`color: ${s.color}`}
+          >
+            {s.value}
+          </div>
+          <div class="text-[13px] text-zinc-400 mt-1.5 font-medium">
+            {s.label}
+          </div>
+        </div>
+      </FadeIn>
+    ))}
+  </div>
+</section>

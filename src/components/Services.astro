@@ -1,0 +1,76 @@
+---
+import FadeIn from './FadeIn.astro';
+import { Building2, ClipboardList, Lightbulb, Check } from '@lucide/astro';
+
+const services = [
+  {
+    badge: 'Mais Popular',
+    Icon: Building2,
+    title: 'Abertura de Empresa',
+    desc: 'CNPJ em até 48h, alvará, inscrições estaduais e municipais com todo suporte necessário.',
+    items: ['Processo 100% digital', 'Suporte pós-abertura', 'Certidões inclusas'],
+    accent: '#2563eb',
+  },
+  {
+    badge: null,
+    Icon: ClipboardList,
+    title: 'Contabilidade Mensal',
+    desc: 'Escrituração contábil, folha de pagamento e obrigações fiscais com atendimento dedicado.',
+    items: ['Relatórios gerenciais', 'Atendimento dedicado', 'Portal do cliente'],
+    accent: '#10b981',
+  },
+  {
+    badge: null,
+    Icon: Lightbulb,
+    title: 'Consultoria Tributária',
+    desc: 'Planejamento fiscal para reduzir impostos legalmente e maximizar sua rentabilidade.',
+    items: ['Análise de regime tributário', 'Recuperação de créditos', 'Simulação de economia'],
+    accent: '#2563eb',
+  },
+];
+---
+
+<section id="servicos" class="py-24 px-6">
+  <div class="max-w-7xl mx-auto">
+    <FadeIn>
+      <div class="text-center mb-16">
+        <span class="text-xs font-mono text-emerald font-semibold tracking-widest uppercase">
+          Serviços
+        </span>
+        <h2 class="text-[clamp(28px,4vw,42px)] font-extrabold tracking-tight mt-3">
+          Soluções Contábeis <span class="gradient-text">Completas</span> para Seu Negócio
+        </h2>
+      </div>
+    </FadeIn>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {services.map((s, i) => (
+        <FadeIn delay={i * 100}>
+          <div class="card-hover bg-zinc-950/40 border border-zinc-800 rounded-2xl p-8 relative h-full flex flex-col">
+            {s.badge && (
+              <span
+                class="absolute top-5 right-5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold font-mono"
+                style="background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.3); color: #fbbf24;"
+              >
+                {s.badge}
+              </span>
+            )}
+            <s.Icon class="w-9 h-9 mb-5" style={`color: ${s.accent}`} />
+            <h3 class="text-xl font-bold mb-3">{s.title}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-6 flex-1">
+              {s.desc}
+            </p>
+            <ul class="flex flex-col gap-2.5">
+              {s.items.map((item) => (
+                <li class="flex items-center gap-2.5 text-sm text-zinc-300">
+                  <Check class="w-4 h-4 flex-shrink-0" style={`color: ${s.accent}`} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </FadeIn>
+      ))}
+    </div>
+  </div>
+</section>

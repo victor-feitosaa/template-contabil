@@ -1,0 +1,60 @@
+---
+import FadeIn from './FadeIn.astro';
+import {
+  Zap,
+  ShieldCheck,
+  Globe,
+  DollarSign,
+  FileText,
+  Award,
+} from '@lucide/astro';
+
+const items = [
+  { Icon: Zap, title: 'Atendimento em 24h', desc: 'Resposta garantida em até 24 horas úteis', color: '#2563eb' },
+  { Icon: ShieldCheck, title: 'Segurança LGPD', desc: 'Dados protegidos conforme a legislação vigente', color: '#10b981' },
+  { Icon: Globe, title: 'Portal 24/7', desc: 'Acesse documentos a qualquer hora e lugar', color: '#2563eb' },
+  { Icon: DollarSign, title: 'Economia comprovada', desc: 'Redução média de 28% na carga tributária', color: '#fbbf24' },
+  { Icon: FileText, title: 'Relatórios mensais', desc: 'Panorama financeiro claro todo mês', color: '#10b981' },
+  { Icon: Award, title: 'Equipe certificada', desc: 'Contadores com certificação CRC ativa', color: '#2563eb' },
+];
+
+const badges = ['CRC Certificado', 'ISO 27001', 'Domínio Sistemas', 'TOTVS', 'ContaAzul', 'NFe.io'];
+---
+
+<section id="sobre" class="py-24 px-6">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+    <FadeIn>
+      <div>
+        <span class="text-xs font-mono text-gold font-semibold tracking-widest uppercase">
+          Por que nos escolher
+        </span>
+        <h2 class="text-[clamp(28px,4vw,42px)] font-extrabold tracking-tight mt-3 mb-5">
+          Tecnologia e expertise a serviço da sua{' '}
+          <span class="gradient-text-gold">prosperidade</span>
+        </h2>
+        <p class="text-base text-zinc-400 leading-relaxed mb-8">
+          Combinamos inteligência fiscal com sistemas contábeis de última geração para entregar resultados reais. Nossa equipe certificada pelo CRC atende com responsividade e transparência.
+        </p>
+        <div class="flex gap-2.5 flex-wrap">
+          {badges.map((b) => (
+            <span class="text-xs bg-gold/10 border border-gold/20 rounded-full px-3 py-1.5 text-gold font-mono">
+              {b}
+            </span>
+          ))}
+        </div>
+      </div>
+    </FadeIn>
+
+    <FadeIn delay={150}>
+      <div class="grid grid-cols-2 gap-4">
+        {items.map(({ Icon, title, desc, color }) => (
+          <div class="card-hover bg-zinc-950/40 border border-zinc-800 rounded-[14px] p-5">
+            <Icon class="w-5 h-5 mb-2.5" style={`color: ${color}`} />
+            <div class="text-sm font-bold mb-1.5">{title}</div>
+            <div class="text-xs text-zinc-400 leading-snug">{desc}</div>
+          </div>
+        ))}
+      </div>
+    </FadeIn>
+  </div>
+</section>

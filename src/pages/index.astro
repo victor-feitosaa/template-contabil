@@ -1,17 +1,40 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import PainPoints from '../components/PainPoints.astro';
+import Services from '../components/Services.astro';
+import SegmentsCarousel from '../components/SegmentsCarousel.tsx';
+import Portfolio from '../components/Portfolio.astro';
+import Differentials from '../components/Differentials.astro';
+import Stats from '../components/Stats.astro';
+import Contact from '../components/Contact.tsx';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+  title="ContábilPro — Contabilidade Estratégica para Empresas"
+  description="Escritório contábil especializado em abertura de empresa, contabilidade mensal e consultoria tributária. Atendimento em 24h, CRC certificado."
+>
+  <Header />
+  <main>
+    <Hero />
+    <hr class="section-divider" />
+    <PainPoints />
+    <hr class="section-divider" />
+    <Services />
+    <hr class="section-divider" />
+    <SegmentsCarousel client:load />
+    <hr class="section-divider" />
+    <Portfolio />
+    <hr class="section-divider" />
+    <Differentials />
+    <hr class="section-divider" />
+    <Stats />
+    <hr class="section-divider" />
+    <Contact client:load />
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+</Layout>
